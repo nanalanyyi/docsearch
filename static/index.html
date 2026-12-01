@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>docsearch</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="topbar">
+      <div class="brand">
+        <h1>docsearch</h1>
+        <span class="tag">TF-IDF Engine</span>
+      </div>
+      <div class="stats-bar">
+        <span>Docs: <strong id="stat-docs">0</strong></span>
+        <span>Vocab: <strong id="stat-vocab">0</strong></span>
+        <span>Index: <strong id="stat-time">0 ms</strong></span>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-box">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Cari kata kunci di seluruh dokumen..."
+          autocomplete="off"
+        />
+        <button id="search-btn">Cari</button>
+      </div>
+      <div id="filter-bar" class="filter-bar"></div>
+    </section>
+
+    <main class="layout">
+      <section class="results-pane">
+        <div id="search-meta" class="search-meta"></div>
+        <div id="results" class="results-list">
+          <p class="placeholder">Upload file teks, PDF, atau kode (.pdf, .txt, .md, .py, .cpp, .java, .js), lalu mulai pencarian.</p>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel-header">
+          <h2>Dokumen Terindeks</h2>
+          <button id="reindex-btn" class="ghost-btn">Reindex</button>
+        </div>
+
+        <label class="upload-area" for="file-input">
+          <span>+ Tambah File</span>
+          <input type="file" id="file-input" multiple accept=".pdf,.txt,.md,.py,.cpp,.java,.js,.html,.css,.json,.csv" />
+        </label>
+
+        <ul id="file-list" class="file-list"></ul>
+      </aside>
+    </main>
+  </div>
+
+  <div id="preview-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">document.txt</h3>
+          <span id="modal-meta" class="modal-meta"></span>
+        </div>
+        <button id="modal-close" class="ghost-btn">Tutup</button>
+      </div>
+      <pre id="modal-content" class="modal-body"></pre>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
